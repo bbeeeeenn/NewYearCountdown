@@ -1,9 +1,9 @@
-using Template.Models;
+using AppiNyuyirEbriwann.Models;
 using TerrariaApi.Server;
 using TShockAPI;
 using TShockAPI.Hooks;
 
-namespace Template.Events;
+namespace AppiNyuyirEbriwann.Events;
 
 public class OnReload : Event
 {
@@ -21,6 +21,10 @@ public class OnReload : Event
     {
         TSPlayer player = e.Player;
         ResponseMessage response = Config.Load();
+        Core.Done = false;
+        Core.HoursLeft = -1;
+        Core.MinutesLeft = -1;
+        Core.SecondsLeft = -1;
         player.SendMessage(response.Text, response.Color);
     }
 }

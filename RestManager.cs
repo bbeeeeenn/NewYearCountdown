@@ -1,8 +1,8 @@
-using Template.Models;
-using Template.RestRoutes;
+using AppiNyuyirEbriwann.Models;
+using AppiNyuyirEbriwann.RestRoutes;
 using TShockAPI;
 
-namespace Template;
+namespace AppiNyuyirEbriwann;
 
 public class RestManager
 {

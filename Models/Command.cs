@@ -1,6 +1,6 @@
 using TShockAPI;
 
-namespace Template.Models;
+namespace AppiNyuyirEbriwann.Models;
 
 public abstract class Command
 {

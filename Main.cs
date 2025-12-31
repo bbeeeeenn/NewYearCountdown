@@ -1,11 +1,14 @@
-﻿using TerrariaApi.Server;
+﻿using Microsoft.Xna.Framework;
+using Terraria.ID;
+using TerrariaApi.Server;
+using TShockAPI;
 
-namespace Template // TODO: Rename the entire namespace
+namespace AppiNyuyirEbriwann
 {
     [ApiVersion(2, 1)]
     public class Core : TerrariaPlugin
     {
-        public static readonly string PluginName = "TShockPluginTemplate"; // TODO: Configure this
+        public static readonly string PluginName = "Appi Nyuyir Ebriwann"; // TODO: Configure this
         public override string Name => PluginName;
         public override string Author => "TRANQUILZOIIP - github.com/bbeeeeenn";
         public override string Description => base.Description;
@@ -17,7 +20,7 @@ namespace Template // TODO: Rename the entire namespace
         public override void Initialize()
         {
             // Load config
-            // TShock.Log.ConsoleInfo(Settings.Load().Text);
+            TShock.Log.ConsoleInfo(Config.Load().Text);
 
             // Load events
             EventManager.RegisterAll(this);
@@ -37,5 +40,30 @@ namespace Template // TODO: Rename the entire namespace
             }
             base.Dispose(disposing);
         }
+
+        public static bool Done { get; set; } = false;
+        public static long SecondsLeft { get; set; } = -1;
+        public static long MinutesLeft { get; set; } = -1;
+        public static long HoursLeft { get; set; } = -1;
+
+        public static readonly List<int> FireworkTypes = new()
+        {
+            ProjectileID.RocketFireworkBlue,
+            ProjectileID.RocketFireworkGreen,
+            ProjectileID.RocketFireworkRed,
+            ProjectileID.RocketFireworkYellow,
+            ProjectileID.RocketFireworksBoxBlue,
+            ProjectileID.RocketFireworksBoxGreen,
+            ProjectileID.RocketFireworksBoxRed,
+            ProjectileID.RocketFireworksBoxYellow,
+        };
+
+        public static readonly List<Color> Colors = new()
+        {
+            Color.Cyan,
+            Color.LimeGreen,
+            Color.Yellow,
+            Color.Orange,
+        };
     }
 }

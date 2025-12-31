@@ -1,6 +1,6 @@
 using TerrariaApi.Server;
 
-namespace Template.Models;
+namespace AppiNyuyirEbriwann.Models;
 
 public abstract class Event
 {

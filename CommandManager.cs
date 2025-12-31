@@ -1,14 +1,14 @@
-using Template.Commands;
-using Template.Models;
+using AppiNyuyirEbriwann.Commands;
+using AppiNyuyirEbriwann.Models;
 
-namespace Template;
+namespace AppiNyuyirEbriwann;
 
 public class CommandManager
 {
     public static readonly List<Command> Commands = new()
     {
         // Commands
-        new DummyCommand(),
+        new NewYear(),
     };
 
     public static void RegisterAll()

@@ -1,4 +1,4 @@
-namespace Template.Models;
+namespace AppiNyuyirEbriwann.Models;
 
 public abstract class RestRoute
 {

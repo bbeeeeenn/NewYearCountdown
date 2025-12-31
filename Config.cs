@@ -1,9 +1,22 @@
+using AppiNyuyirEbriwann.Models;
 using Microsoft.Xna.Framework;
 using Newtonsoft.Json;
-using Template.Models;
+using Terraria;
 using TShockAPI;
 
-namespace Template;
+namespace AppiNyuyirEbriwann;
+
+public class Txt
+{
+    public int Weight;
+    public string Text;
+
+    public Txt(int Weight, string Text)
+    {
+        this.Weight = Weight;
+        this.Text = Text;
+    }
+}
 
 public class Config
 {
@@ -11,7 +24,34 @@ public class Config
     public static readonly string ConfigPath = Path.Combine(PluginDirectory, "config.json");
 
     public static Config Settings { get; set; } = new();
+
     #region Configs
+    [JsonProperty("🎇New Year's Date🎇")]
+    public DateTime NewYearDate = new DateTime(
+        DateTime.UtcNow.Year + 1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        DateTimeKind.Utc
+    ).AddHours(8);
+
+    [JsonProperty("🎆Duration in Minutes🎆")]
+    public int DurationInMinute = 10;
+
+    [JsonProperty("🎇New Year Message🎇")]
+    public string NewYearMessage = "Happy New Year Everyone!!!!!!".Color(Color.Gold.Hex3());
+
+    [JsonProperty("🎆Firework Texts🎆")]
+    public List<Txt> FireworkTexts = new()
+    {
+        new(2, ""),
+        new(1, "Happy New Year!"),
+        new(1, "Woohooo!"),
+        new(1, "Happi Nyurir Ebriwann!"),
+        new(1, "Happi Nyurir!"),
+    };
 
     #endregion
     public static void Save()

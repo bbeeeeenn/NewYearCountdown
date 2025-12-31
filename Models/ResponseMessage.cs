@@ -1,6 +1,6 @@
 using System;
 
-namespace Template.Models;
+namespace AppiNyuyirEbriwann.Models;
 
 public struct ResponseMessage
 {

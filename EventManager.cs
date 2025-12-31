@@ -1,15 +1,17 @@
-using Template.Events;
-using Template.Models;
+using AppiNyuyirEbriwann.Events;
+using AppiNyuyirEbriwann.Models;
 using TerrariaApi.Server;
 
-namespace Template;
+namespace AppiNyuyirEbriwann;
 
 public class EventManager
 {
     public static readonly List<Event> events = new()
     {
         // Events
+        new OnGameUpdate(),
         new OnReload(),
+        // new OnPlayerChat(), // Issue
     };
 
     public static void RegisterAll(TerrariaPlugin plugin)

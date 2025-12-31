@@ -1,7 +1,7 @@
 using Rests;
 using Terraria;
 
-namespace Template.RestRoutes;
+namespace AppiNyuyirEbriwann.RestRoutes;
 
 public class TestRoute : Models.RestRoute
 {
